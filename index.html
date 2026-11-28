@@ -602,7 +602,7 @@ async function prihlas(k, ticho) {
     pamat.uloz(kod);
     odomkni(r);
   } catch (err) {
-    pamat.zmaz();
+    if (err.message === "kod") pamat.zmaz();     // zabudni len e-mail, ktorý nie je v zozname (nie pri výpadku siete)
     if (ticho) return;
     $("chybaKod").textContent = err.message === "kod"
       ? "Tento e-mail v zozname hostí nemáme. Použite prosím ten, na ktorý vám prišla pozvánka."
@@ -750,7 +750,10 @@ $("krokDetaily").addEventListener("submit", e => {
   }, "Ďakujeme, tešíme sa na vás!", e.submitter);
 });
 
+let odosiela = false;
 async function odosli(data, text, btn) {
+  if (odosiela) return;                          // ochrana pred dvojklikom
+  odosiela = true;
   if (btn) btn.disabled = true;
   $("chybaOdoslanie").hidden = true;
   try {
@@ -762,7 +765,7 @@ async function odosli(data, text, btn) {
     $("chybaOdoslanie").textContent = "Odpoveď sa nepodarilo odoslať. Skúste to prosím znova.";
     $("chybaOdoslanie").hidden = false;
     if (!btn) alert("Odpoveď sa nepodarilo odoslať. Skúste to prosím znova.");
-  } finally { if (btn) btn.disabled = false; }
+  } finally { odosiela = false; if (btn) btn.disabled = false; }
 }
 </script>
 
