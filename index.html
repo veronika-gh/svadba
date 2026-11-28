@@ -96,7 +96,7 @@
     font-size: .74rem; letter-spacing: .3em; text-transform: uppercase;
     transition: background .25s, color .25s;
   }
-  .scroll:hover { background: var(--gold); color: #fff; }
+  .scroll:hover { background: var(--gold-deep); color: #fff; }
 
   /* SECTIONS */
   section { padding: 6rem 16px; }
@@ -130,7 +130,7 @@
     color: var(--ink); margin-bottom: .6rem;
   }
   .card .time {
-    font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold);
+    font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep);
     margin-bottom: .6rem; display: block;
   }
   .card p { color: var(--muted); font-size: .97rem; }
@@ -145,7 +145,7 @@
   .venue h3 { font-family: "Gilda Display", serif; font-weight: 400; font-size: 1.6rem; color: var(--ink); }
   .venue p { color: var(--muted); margin-top: .4rem; }
   .venue .addr { color: var(--ink); font-weight: 400; }
-  .tag { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  .tag { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
   .faq { max-width: 720px; margin: 0 auto; }
   .faq details { border-bottom: 1px solid var(--line); }
   .faq summary {
@@ -163,11 +163,11 @@
   .map iframe { display: block; width: 100%; height: 220px; border: 0; filter: grayscale(.35) sepia(.15); }
   .btn {
     display: inline-block; margin-top: 1.4rem; padding: .75rem 1.7rem;
-    background: var(--gold); color: #fff; text-decoration: none;
+    background: var(--gold-deep); color: #fff; text-decoration: none;
     font-size: .74rem; letter-spacing: .25em; text-transform: uppercase;
     transition: background .2s;
   }
-  .btn:hover { background: var(--gold-deep); }
+  .btn:hover { background: #6f5524; }
 
   ul.perks { list-style: none; margin-top: 2.5rem; display: grid; gap: .8rem; max-width: 640px; margin-inline: auto; }
   ul.perks li { padding-left: 1.8rem; position: relative; }
@@ -254,7 +254,8 @@
     .names { font-size: clamp(2.8rem, 13vw, 4.2rem); }
   }
   @media (max-width: 720px) {
-    nav { gap: .5rem 1rem; flex-wrap: wrap; font-size: .66rem; letter-spacing: .12em; }
+    nav { gap: 0 .6rem; flex-wrap: wrap; font-size: .66rem; letter-spacing: .12em; padding-block: .4rem; }
+    nav a, nav .odhlasit { padding: .45rem .2rem; }
     .venues { grid-template-columns: 1fr; gap: 3rem; }
     section { padding: 4.5rem 16px; }
   }
