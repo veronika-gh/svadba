@@ -138,10 +138,12 @@
   .os span { font-size: 1.05rem; color: var(--ink); }
   .os-pozn { text-align: center; margin-top: 1.8rem; font-size: .85rem; font-style: italic; color: var(--muted); }
   .podsekcia { font-family: "Gilda Display", serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.2rem); text-align: center; color: var(--ink); margin: 4.5rem 0 2rem; }
-  .pocas .card { padding: 2rem 1.5rem; }
-  .pocas .card h3 { margin-bottom: 0; font-size: 1.35rem; }
-  .karta-info { margin-top: .6rem; font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
-  .ikona { width: 34px; height: 34px; margin: 0 auto 1rem; display: block; fill: none; stroke: var(--green); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pocas { list-style: none; max-width: 520px; margin: 0 auto; }
+  .pocas li { display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.1rem 0; border-top: 1px solid var(--line); text-align: left; }
+  .pocas li:last-child { border-bottom: 1px solid var(--line); }
+  .pocas h4 { font-family: "Gilda Display", serif; font-weight: 400; font-size: 1.2rem; color: var(--ink); line-height: 1.3; }
+  .pocas p { margin-top: .25rem; font-size: .93rem; color: var(--muted); line-height: 1.6; }
+  .ikona { width: 22px; height: 22px; margin-top: .2rem; flex: none; display: block; fill: none; stroke: var(--green); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 480px) {
     .os::before { left: 4.7rem; }
     .os li { grid-template-columns: 3.6rem 1fr; gap: 2.2rem; }
@@ -322,22 +324,28 @@
     <p class="os-pozn">Časy sú orientačné.</p>
 
     <h3 class="podsekcia">Počas dňa</h3>
-    <div class="grid pocas">
-      <div class="card">
+    <ul class="pocas">
+      <li>
         <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l6-6M14.5 4.5l5 5-7.5 7.5-5-5z"/><path d="M4 20c0-2 1-3 2.5-3.5"/></svg>
-        <h3>Živé maľovanie</h3>
-        <p class="karta-info">Čas upresníme</p>
-      </div>
-      <div class="card">
+        <div>
+          <h4>Živé maľovanie</h4>
+          <p>V maliarskom kútiku vám za 8–10 minút nakreslia portrét – aj z fotografie. Odnesiete si ho domov na pamiatku.</p>
+        </div>
+      </li>
+      <li>
         <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        <h3>Fotokútik</h3>
-      </div>
-      <div class="card">
+        <div>
+          <h4>Fotokútik</h4>
+        </div>
+      </li>
+      <li>
         <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="1.5"/><path d="M16 11l5-3v8l-5-3z"/></svg>
-        <h3>Videoodkazy</h3>
-        <p class="karta-info">Zabezpečí starejší</p>
-      </div>
-    </div>
+        <div>
+          <h4>Videoodkazy</h4>
+          <p>Zabezpečí starejší.</p>
+        </div>
+      </li>
+    </ul>
     <p class="os-pozn">Kde a kedy čo bude, ešte upresníme.</p>
   </div>
 </section>
