@@ -169,8 +169,6 @@
   ul.perks li { padding-left: 1.8rem; position: relative; }
   ul.perks li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); }
 
-  .note { text-align: center; margin-top: 2.5rem; font-size: .95rem; color: var(--muted); }
-  .note a { color: var(--gold-deep); font-weight: 400; }
 
   /* RSVP */
   .rsvp { text-align: center; background: #fff; }
@@ -264,7 +262,6 @@
   <a href="#miesto">Miesto</a>
   <a href="#rsvp">RSVP</a>
   <a href="#qa">Q&amp;A</a>
-  <a href="#ubytovanie">Ubytovanie</a>
   <a href="#den">Deň D</a>
   <button class="odhlasit" type="button" id="btnOdhlasit">Odhlásiť</button>
 </nav>
@@ -338,7 +335,7 @@
     </div>
     <div class="venue">
       <div>
-        <span class="tag">Hostina &amp; ubytovanie</span>
+        <span class="tag">Hostina</span>
         <h3>Hotel Park Piešťany ★★★★</h3>
         <p class="addr">Nábrežie I. Krasku 2<br>921 01 Piešťany</p>
         <p>Hotel s wellness a bazénom, priamo pri kúpeľnom parku a rieke Váh.</p>
@@ -382,16 +379,6 @@
         <fieldset id="blokAlergie">
           <legend>Máte alergiu alebo diétu?</legend>
           <input name="alergie" maxlength="300" placeholder="napr. bez lepku, alergia na orechy… (nepovinné)">
-        </fieldset>
-
-        <fieldset>
-          <legend>Chcete ubytovanie v Hoteli Park?</legend>
-          <div class="moznosti">
-            <label><input type="radio" name="ubytovanie" value="1 noc"> Áno, na 1 noc</label>
-            <label><input type="radio" name="ubytovanie" value="2 noci"> Áno, na 2 noci</label>
-            <label><input type="radio" name="ubytovanie" value="Nie – som z PN"> Nie, som z Piešťan, nepotrebujem</label>
-            <label><input type="radio" name="ubytovanie" value="Kde zaspím opitý"> Budem spať tam, kde zaspím opitý/á</label>
-          </div>
         </fieldset>
 
         <fieldset id="blokPlus" hidden>
@@ -485,7 +472,6 @@
           <li><a href="https://www.google.com/maps/search/?api=1&query=Kolonádový+most+Piešťany" target="_blank" rel="noopener">Kolonádový most</a> so sochou Barlolámača – symbol Piešťan.</li>
           <li><a href="https://www.google.com/maps/search/?api=1&query=Kúpeľný+ostrov+Piešťany" target="_blank" rel="noopener">Kúpeľný ostrov</a> – park, kúpeľné domy a pokoj pri Váhu.</li>
           <li><a href="https://www.google.com/maps/search/?api=1&query=Phoenix+by+Heaven+Piešťany" target="_blank" rel="noopener">Phoenix by Heaven</a> – na kávu alebo drink. <strong>Tu sme sa spoznali – určite nevynechať!</strong></li>
-          <li>Bazén v Hoteli Park – ak u nás prespávate, vstup máte v cene ubytovania. Ideálne na regeneráciu po svadbe.</li>
         </ul>
       </details>
     </div>
@@ -503,16 +489,6 @@
       <p class="chyba" id="chybaSprava" hidden></p>
       <p class="hotovo-sprava" id="hotovoSprava" hidden>Ďakujeme, správa je na ceste k nám.</p>
     </form>
-  </div>
-</section>
-
-<section id="ubytovanie">
-  <div class="wrap">
-    <h2>Ubytovanie</h2>
-    <div class="divider">✦</div>
-    <p class="lead">Ubytovanie pre svadobných hostí bude priamo v Hoteli Park Piešťany, v mieste obradu aj hostiny.</p>
-    <p class="note">Pri rezervácii uveďte, že prichádzate na svadbu Pavla a Veroniky.<br>
-      <a href="tel:+421337951111">+421 33 79 51 111</a> · <a href="mailto:reception@hotelpark.sk">reception@hotelpark.sk</a></p>
   </div>
 </section>
 
@@ -661,7 +637,6 @@ function predvypln(o) {
   if (o.menu) nastav("menu", o.menu);
   if (o.menoPlus) { nastav("sPlus", "ano"); $("menoPlus").value = o.menoPlus; $("detailPlus").hidden = false; }
   if (o.menuPlus) nastav("menuPlus", o.menuPlus);
-  if (o.ubytovanie) nastav("ubytovanie", o.ubytovanie);
   f.alergie.value = o.alergie || "";
   f.alergiePlus.value = o.alergiePlus || "";
   f.poznamka.value = o.poznamka || "";
@@ -729,7 +704,6 @@ $("krokDetaily").addEventListener("submit", e => {
   const f = e.target, d = new FormData(f);
   const sPlus = host.plusJedna && d.get("sPlus") === "ano";
   const chyba = !d.get("menu") ? "Vyberte si prosím menu."
-    : !d.get("ubytovanie") ? "Dajte nám prosím vedieť, či chcete ubytovanie."
     : sPlus && !d.get("menoPlus").trim() ? "Napíšte nám prosím meno doprovodu."
     : sPlus && !d.get("menuPlus") ? "Vyberte prosím menu aj pre doprovod." : "";
   if (chyba) { $("chybaOdoslanie").textContent = chyba; $("chybaOdoslanie").hidden = false; return; }
@@ -737,7 +711,6 @@ $("krokDetaily").addEventListener("submit", e => {
     email: kod, ucast: "ano",
     menu: d.get("menu"),
     alergie: d.get("alergie"),
-    ubytovanie: d.get("ubytovanie"),
     menoPlus: sPlus ? d.get("menoPlus") : "",
     menuPlus: sPlus ? d.get("menuPlus") : "",
     alergiePlus: sPlus ? d.get("alergiePlus") : "",
