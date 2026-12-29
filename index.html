@@ -152,7 +152,7 @@
   }
 
   /* VENUE */
-  .venues { display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; }
+  .venues { display: grid; gap: 2rem; grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
   .venue { display: flex; flex-direction: column; gap: 1.2rem; text-align: center; }
   .venue .btn { margin-top: .9rem; }
   .venue > div:first-child { flex: 1; }
@@ -357,23 +357,10 @@
     <div class="venues">
     <div class="venue">
       <div>
-        <span class="tag">Obrad</span>
-        <h3>Kostol sv. Štefana</h3>
-        <p class="addr">Štefánikova 1397<br>921 01 Piešťany</p>
-        <p>Tu si povieme svoje áno.</p>
-        <a class="btn" href="https://maps.google.com/?q=Kostol+sv.+%C5%A0tefana+kr%C3%A1%C4%BEa,+%C5%A0tef%C3%A1nikova+1397,+Pie%C5%A1%C5%A5any" target="_blank" rel="noopener">Navigovať</a>
-      </div>
-      <div class="map">
-        <iframe loading="lazy" title="Mapa – Kostol sv. Štefana, Piešťany"
-          src="https://maps.google.com/maps?q=%C5%A0tef%C3%A1nikova%201397%2C%20921%2001%20Pie%C5%A1%C5%A5any&z=16&output=embed"></iframe>
-      </div>
-    </div>
-    <div class="venue">
-      <div>
         <span class="tag">Hostina</span>
         <h3>Hotel Park Piešťany ★★★★</h3>
         <p class="addr">Nábrežie I. Krasku 2<br>921 01 Piešťany</p>
-        <p>Hotel s wellness a bazénom, priamo pri kúpeľnom parku a rieke Váh.</p>
+        <p>Hotel priamo pri kúpeľnom parku a rieke Váh.</p>
         <a class="btn" href="https://maps.google.com/?q=Hotel+Park+Piešťany,+Nábrežie+I.+Krasku+2" target="_blank" rel="noopener">Navigovať</a>
       </div>
       <div class="map">
@@ -489,10 +476,6 @@
       <details>
         <summary>Mám alergiu alebo osobitnú diétu.</summary>
         <p>Napíšte nám to pri potvrdení účasti do políčka <em>Máte alergiu alebo diétu?</em> – s hotelom to vyriešime.</p>
-      </details>
-      <details>
-        <summary>Ako sa dostanem z kostola do hotela?</summary>
-        <p>Na to sú Google Mapy. V sekcii <a href="#miesto">Miesto</a> kliknite pri hoteli na <em>Navigovať</em> – dovedie vás až k nám. K stolu už trafíte sami.</p>
       </details>
       <details>
         <summary>Ako sa dostanem po oslave domov?</summary>
