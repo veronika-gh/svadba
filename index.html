@@ -12,17 +12,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --gold: #b8924a;        /* zlato */
-    --gold-deep: #8c6c2f;   /* tmavšie zlato – nadpisy, tlačidlá */
-    --gold-light: #e8d6ad;
-    --dusk: #8c6c2f;        /* (pôvodne modrá) teraz tmavé zlato */
-    --rust: #b8924a;
-    --night: #2b2925;
-    --cream: #ffffff;
-    --ivory: #fcfaf6;
-    --ink: #2b2925;
-    --muted: #7a746b;
-    --line: rgba(184, 146, 74, .38);
+    --cream: #FFFFFF;       /* biela – hlavné pozadie */
+    --gold: #B8894A;        /* zlatá – linky, rámiky, ornamenty (nie na drobný text) */
+    --gold-light: #F7EBD3;  /* svetlá zlatá – pozadie niektorých sekcií */
+    --gold-deep: #85591C;   /* tmavá zlatá – tlačidlá (biely text), odkazy, nadpisy */
+    --gold-hover: #6E4917;  /* tmavšia zlatá – hover tlačidiel */
+    --rose: #F3CDD3;        /* ružová – len malý akcent (označená voľba) */
+    --green: #3F5D4A;       /* zelená – len malý akcent (drobné ikony) */
+    --ink: #3D2A1E;         /* text */
+    --muted: rgba(61, 42, 30, .72);   /* text, tlmený */
+    --line: rgba(184, 137, 74, .38);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
@@ -43,12 +42,12 @@
     display: flex; justify-content: center; gap: 2.2rem;
     padding: 1rem 16px;
     background: rgba(255, 255, 255, .94);
-    border-bottom: 1px solid rgba(184, 146, 74, .25);
+    border-bottom: 1px solid rgba(184, 137, 74, .25);
     backdrop-filter: blur(8px);
     font-size: .74rem; letter-spacing: .26em; text-transform: uppercase;
   }
   nav a { color: var(--ink); text-decoration: none; transition: color .2s; }
-  nav a:hover { color: var(--gold); }
+  nav a:hover { color: var(--gold-deep); }
 
   /* HERO – biela, fotka vpravo, text vľavo */
   .hero {
@@ -60,7 +59,7 @@
   }
   .hero::before {   /* jemný zlatý rámik ako na pozvánke */
     content: ""; position: absolute; inset: 18px; pointer-events: none;
-    border: 1px solid var(--line); outline: 1px solid rgba(184,146,74,.18); outline-offset: 5px;
+    border: 1px solid var(--line); outline: 1px solid rgba(184,137,74,.18); outline-offset: 5px;
   }
   .hero-foto {
     grid-column: 2; grid-row: 1; justify-self: center;
@@ -75,7 +74,7 @@
   }
   .names .nm { display: block; }
   .names .amp { margin: .25em 0 .15em; line-height: 0; }
-  .obrucky { width: 1.05em; height: auto; font-size: .7em; filter: drop-shadow(0 3px 6px rgba(140,108,47,.25)); }
+  .obrucky { width: 1.05em; height: auto; font-size: .7em; filter: drop-shadow(0 3px 6px rgba(133,89,28,.25)); }
   .linka {
     display: block; height: 1px; width: 120px; margin: 0 auto 1.2rem;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
@@ -96,7 +95,7 @@
 
   /* SECTIONS */
   section { padding: 6rem 16px; }
-  main section + section { border-top: 1px solid rgba(184,146,74,.18); }
+  main section + section { border-top: 1px solid rgba(184,137,74,.18); }
   .wrap { max-width: 980px; margin: 0 auto; }
   h2 {
     font-family: "Gilda Display", serif; font-weight: 400;
@@ -119,7 +118,7 @@
     position: relative;
   }
   .card::before {
-    content: ""; position: absolute; inset: 6px; border: 1px solid rgba(184,146,74,.16); pointer-events: none;
+    content: ""; position: absolute; inset: 6px; border: 1px solid rgba(184,137,74,.16); pointer-events: none;
   }
   .card h3 {
     font-family: "Gilda Display", serif; font-weight: 400; font-size: 1.5rem;
@@ -131,7 +130,7 @@
   }
   .card p { color: var(--muted); font-size: .97rem; }
 
-  .dark { background: #fff; }
+  .dark { background: var(--gold-light); }
 
   /* VENUE */
   .venues { display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; }
@@ -163,11 +162,11 @@
     font-size: .74rem; letter-spacing: .25em; text-transform: uppercase;
     transition: background .2s;
   }
-  .btn:hover { background: #6f5524; }
+  .btn:hover { background: var(--gold-hover); }
 
   ul.perks { list-style: none; margin-top: 2.5rem; display: grid; gap: .8rem; max-width: 640px; margin-inline: auto; }
   ul.perks li { padding-left: 1.8rem; position: relative; }
-  ul.perks li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); }
+  ul.perks li::before { content: "✦"; position: absolute; left: 0; color: var(--green); }
 
 
   /* RSVP */
@@ -179,12 +178,12 @@
     position: relative; max-width: 620px; margin: 0 auto; min-height: 300px;
     background: #fff; border: 1px solid var(--line); padding: 2.5rem 1.5rem;
   }
-  .rsvp-box::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(184,146,74,.16); pointer-events: none; }
+  .rsvp-box::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(184,137,74,.16); pointer-events: none; }
   .krok { position: relative; }
   .kod-riadok { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
   .rsvp input:not([type=radio]):not([type=checkbox]), .rsvp textarea {
     font: inherit; font-size: 1rem; padding: .7rem .9rem; border: 1px solid var(--line);
-    background: var(--ivory); color: var(--ink); width: 100%;
+    background: var(--cream); color: var(--ink); width: 100%;
   }
   .rsvp input:focus, .rsvp textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
   .rsvp .btn { margin-top: 0; border: 0; cursor: pointer; font-family: inherit; }
@@ -202,8 +201,8 @@
   .podnadpis { margin: 1rem 0 .4rem; font-weight: 400; }
   .moznosti { display: grid; gap: .5rem; }
   .moznosti label { display: flex; gap: .7rem; align-items: center; padding: .6rem .9rem; border: 1px solid var(--line); cursor: pointer; }
-  .moznosti label:has(input:checked) { border-color: var(--gold); background: rgba(184,146,74,.08); }
-  .moznosti input { accent-color: var(--gold); width: 1.05rem; height: 1.05rem; flex: none; }
+  .moznosti label:has(input:checked) { border-color: var(--gold); background: var(--rose); }
+  .moznosti input { accent-color: var(--gold-deep); width: 1.05rem; height: 1.05rem; flex: none; }
   .menu-volba { align-items: flex-start !important; }
   .menu-volba input { margin-top: .35rem; }
   .menu-volba strong { display: block; font-weight: 500; color: var(--ink); }
@@ -226,12 +225,12 @@
     letter-spacing: .04em; color: var(--ink);
     background: #fff; border: 1px solid var(--gold);
   }
-  .prihlasenie input::placeholder { color: #b3aa9c; }
-  .prihlasenie input:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; }
+  .prihlasenie input::placeholder { color: rgba(61, 42, 30, .45); }
+  .prihlasenie input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
   .prihlasenie .scroll { margin-top: 0; cursor: pointer; font-family: inherit; }
   .vitaj { font-family: "Gilda Display", serif; font-size: 1.4rem; color: var(--gold-deep); margin-bottom: 1rem; }
   nav .odhlasit { background: none; border: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--muted); cursor: pointer; }
-  nav .odhlasit:hover { color: var(--gold); }
+  nav .odhlasit:hover { color: var(--gold-deep); }
   .sedenie-stol { font-family: "Gilda Display", serif; font-size: clamp(2.4rem, 7vw, 3.6rem); color: var(--gold-deep); margin-top: .5rem; }
 
   footer {
